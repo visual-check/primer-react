@@ -1,0 +1,35 @@
+name: Visual check
+
+on:
+  pull_request:
+  push:
+    branches: [visual-check-trial]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx turbo run build:storybook --filter=@primer/react -- --output-dir "$RUNNER_TEMP/storybook-static"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: ${{ runner.temp }}/storybook-static
+
+  visual-check:
+    needs: build
+    uses: visual-check/action/.github/workflows/test.yml@v1
+    with:
+      shards: 3
+      artifact: storybook-static
+      setup: |
+        npm ci
+        npx http-server "$RUNNER_TEMP/storybook-static" -p 6006 -a 127.0.0.1 --silent &
+        npx wait-on tcp:127.0.0.1:6006
