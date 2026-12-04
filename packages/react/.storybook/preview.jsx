@@ -13,6 +13,19 @@ import addonLinks from '@storybook/addon-links'
 import addonDocs from '@storybook/addon-docs'
 import * as githubUiStorybookAddonPerformancePanel from '@github-ui/storybook-addon-performance-panel/preview'
 
+// visual-check trial (#229): workarounds for visual-check 0.2.3 under Storybook 11.
+// eslint-disable-next-line ssr-friendly/no-dom-globals-in-module-scope
+const isVisualCheck = typeof navigator !== 'undefined' && navigator.userAgent.includes('StorybookTestRunner')
+if (isVisualCheck) {
+  // Storybook 11.0.0-beta.4 and later take their test path only under Vitest, not for the StorybookTestRunner user agent.
+  // eslint-disable-next-line camelcase
+  globalThis.__vitest_browser__ = true
+  // Spinner syncs its rotation with a negative animation-delay from performance.now(), which the end state doesn't undo.
+  const style = document.createElement('style')
+  style.textContent = '[class*="SpinnerAnimation"] { animation-delay: 0s !important; }'
+  document.head.appendChild(style)
+}
+
 // TODO: Update the hard-coded values when the primitives are ready
 const breakpoints = ['544px', '768px', '1012px', '1280px']
 export const PrimerBreakpoints = {
@@ -77,6 +90,8 @@ export default definePreview({
   initialGlobals: {
     colorScheme: 'light',
     featureFlags: Object.fromEntries(defaultFeatureFlags),
+    // visual-check trial (#229): addon-a11y's axe run in afterEach takes over 10 s on the largest stories.
+    ...(isVisualCheck ? {a11y: {manual: true}} : {}),
   },
   decorators: [
     (Story, context) => {
