@@ -50,7 +50,9 @@
     "lint:react-compiler": "node script/lint-react-compiler.ts",
     "storybook": "storybook",
     "type-check": "tsc --noEmit",
-    "type-css-modules": "tcm -p src/**/*.module.css"
+    "type-css-modules": "tcm -p src/**/*.module.css",
+    "visual:check": "visual-check test --storybook react",
+    "visual:update": "visual-check update --storybook react"
   },
   "repository": {
     "type": "git",
@@ -98,9 +100,9 @@
     "@babel/core": "8.1.0",
     "@babel/generator": "8.1.0",
     "@babel/parser": "8.1.0",
+    "@babel/plugin-transform-modules-commonjs": "8.0.1",
     "@babel/plugin-transform-nullish-coalescing-operator": "8.0.1",
     "@babel/plugin-transform-optional-chaining": "8.0.5",
-    "@babel/plugin-transform-modules-commonjs": "8.0.1",
     "@babel/preset-react": "8.0.1",
     "@babel/preset-typescript": "8.0.7",
     "@babel/types": "8.1.0",
@@ -127,6 +129,7 @@
     "@types/react": "18.3.11",
     "@types/react-dom": "18.3.1",
     "@types/react-is": "18.3.1",
+    "@visual-check/storybook": "0.2.4",
     "@vitejs/plugin-react": "^6.1.1",
     "afterframe": "^1.0.2",
     "ajv": "8.18.0",

@@ -37,7 +37,9 @@
     "version-packages": "changeset version && npm install --package-lock-only",
     "release": "npm run build && changeset publish",
     "reset": "script/reset",
-    "size": "size-limit"
+    "size": "size-limit",
+    "visual:check": "visual-check test",
+    "visual:update": "visual-check update"
   },
   "author": "GitHub, Inc.",
   "license": "MIT",
@@ -66,6 +68,8 @@
     "@size-limit/preset-big-lib": "11.2.0",
     "@types/node": "26.0.0",
     "@types/semver": "^7.7.1",
+    "@visual-check/chromium": "158.0.0",
+    "@visual-check/cli": "0.2.4",
     "@vitest/browser": "^5.0.5",
     "@vitest/browser-playwright": "^5.0.5",
     "@vitest/eslint-plugin": "^1.6.27",

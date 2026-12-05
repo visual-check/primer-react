@@ -4,5 +4,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["@types/**/*.ts", "script/**/*.ts", "e2e/**/*.ts", "playwright.config.ts"]
+  "include": ["@types/**/*.ts", "script/**/*.ts", "e2e/**/*.ts", "playwright.config.ts", "visual-check.config.ts"]
 }
